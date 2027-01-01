@@ -1,0 +1,294 @@
+@font-face {
+    font-family: 'JosefinSansRegular';
+    src: url('../../../fonts/JosefinSans-Regular.ttf') format('truetype');         
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'JosefinSansBold';
+    src: url('../../../fonts/JosefinSans-Bold.woff') format('woff');
+    src: url('../../../fonts/JosefinSans-Bold.ttf') format('truetype');               
+    font-weight: bold;
+    font-style: normal;
+
+}
+
+:root {
+    --left-bg-color: #f2e5ad;
+    --right-bg-color: #380a15;
+    --left-dark-bg-color: #d6c67f;
+    --right-dark-bg-color: #24050c;
+    --left-text-color: #380a15;
+    --right-text-color: #380a15;
+    --divider-bg-color: rgb(231, 231, 231);
+}
+
+body {
+	margin:0px;
+	background-color: rgba(0, 0, 0, 0);
+	font-family: JosefinSansBold;
+	color:#FFFFFF;
+    overflow:hidden;
+}
+
+#boardHolderHolder {
+	display: flex;
+	flex-direction: row;
+}
+
+#divHolder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-around;
+	gap: 5px;
+}
+
+#boardHolder {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+#p1BoardWrapper {
+	position: relative;
+	width: 100%;
+	top: 50px;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+#p2BoardWrapper {
+	position: relative;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+.borderA {
+	width: fit-content;
+	margin: auto;
+	padding: 5px;
+    background-color: var(--left-dark-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));	
+}
+
+.boxA {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	position: relative;
+	background-color: var(--left-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+}
+
+
+.borderB {
+	width: fit-content;
+	margin: auto;
+	padding: 5px;
+    background-color: var(--right-dark-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+    clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);
+}
+
+.boxB {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-evenly;
+	align-items: center;
+	position: relative;
+	background-color: var(--right-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+    clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);
+	color: azure;
+}
+
+.borderC {
+	position: relative;
+	left: -20px;
+    background-color: var(--left-dark-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+	clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+}
+
+.boxC {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	position: relative;
+	background-color: var(--left-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+	clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+	top: 5px;
+	left: 6px;
+}
+
+.borderD {
+	position: relative;
+	left: -40px;
+    background-color: var(--right-dark-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+	clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+}
+
+.boxD {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	position: relative;
+	background-color: var(--right-bg-color);
+    background-image: linear-gradient(rgba(255,255,255,0)0%,rgba(255,255,255,0)60%,rgba(255, 255, 255, 0.30));
+	clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+	top: 5px;
+	left: 3px;
+}
+
+.NameBoardBorder {
+	z-index: 4;
+}
+
+.NameBoard {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	width:249px;
+	height:58px;
+	z-index: 4;
+	
+}
+
+.SetScoreBorder {
+	position: relative;
+	z-index: 3;
+}
+
+.SetScore {
+	font-size: 20pt;
+	width:45px;
+	height:58px;
+	z-index: 3;
+}
+
+.MatchScoreBorder {
+	position: relative;
+	width:65px;
+	height:68px;
+	z-index: 2;
+
+}
+
+.MatchScore {
+	font-size: 20pt;
+	width:55px;
+	height:58px;
+	z-index: 2;
+}
+
+.RollBorder {
+	position: relative;
+	width:75px;
+	height:68px;
+	z-index: 1;
+}
+
+.Roll {
+	font-size: 20pt;
+	width:65px;
+	height:58px;
+	z-index: 1;
+}
+
+
+#pName1 {
+	text-align: left;
+	top:25px;
+	width:190px;
+	font-size:23px;
+	white-space:nowrap;
+	color: var(--right-text-color);
+	z-index: 2;
+}
+
+#pName2 {
+	text-align: left;
+	top:25px;
+	width:190px;
+	font-size:23px;
+	white-space:nowrap;
+	color: var(--right-text-color);
+	z-index: 2;
+}
+
+
+
+#pScore1 {
+	position: relative;
+	left: 20px;
+	font-size:20pt;
+	color: var(--right-text-color);
+	z-index: 5;
+}
+#pScore2 {
+	position: relative;
+	left: 20px;
+	font-size:20pt;
+	color: var(--right-text-color);
+	z-index: 5;
+}
+
+#pFlag1 {
+	z-index: 2;
+}
+
+#pFlag2 {
+	z-index: 2;
+}
+
+#pDivision1 {
+	position: relative;
+	color: #333333;
+	width:70px;
+	height: 70px;
+	font-size:60px;
+	font-family: 'SansationBold';
+	color: rgba(0, 0, 0, 0);
+	background-repeat: no-repeat;
+	text-align:center;
+	z-index: -1;
+}
+
+#pDivision2 {
+	position: relative;
+	color: #333333;
+	width:70px;
+	height: 70px;
+	font-size:60px;
+	font-family: 'SansationBold';
+	color: rgba(0, 0, 0, 0);
+	background-repeat: no-repeat;
+	text-align:center;
+	z-index: -1;
+}
+
+
+.RollIcons {
+	color: #333333;
+	position:relative;
+	left: 15px;
+	width:60px;
+	height: 60px;
+	font-size:60px;
+	font-family: 'SansationBold';
+	color: rgba(0, 0, 0, 0);
+	background-repeat: no-repeat;
+	text-align:center;
+	z-index: 5;
+}

@@ -49,7 +49,8 @@ color: white;
                 <option value="1" selected>Customizable</option>
                 <option value="2">Hidden Cup</option>
                 <option value="3">SCL</option>
-                <option value="4">Winter Cup</option>
+                <option value="4">SCL PostSeason</option>
+                <option value="5">Winter Cup</option>
             </select>
         </div>
 
@@ -81,7 +82,9 @@ const overlaySwitchSend = new BroadcastChannel('ovSwitchSend');
                 break;
                 case "3": document.getElementById("controller").src = 'controllers/SCLController_Grid.html';
                 break;
-                case "4": document.getElementById("controller").src = 'controllers/WCController.html';
+                case "4": document.getElementById("controller").src = 'controllers/SCLController_Grid_Post.html';
+                break;
+                case "5": document.getElementById("controller").src = 'controllers/WCController.html';
                 break;
             }
             overlayType =  $('#controllerType').val();

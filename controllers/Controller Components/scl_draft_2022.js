@@ -33,7 +33,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -56,7 +56,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -82,7 +82,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -105,7 +105,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -131,7 +131,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -157,7 +157,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -186,7 +186,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -212,7 +212,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -238,7 +238,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -264,7 +264,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -290,7 +290,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>
@@ -316,7 +316,7 @@ class SclDraft extends HTMLElement {
             <option value="pub_;Pub<br>Any 4/7;19 Guests<br>4:15mins">Pub 4/7</option>
             <option value="redwoods;Redwoods<br>Any 4/8;14 Guests<br>3:30mins">Redwoods</option>
             <option value="teien;Teien<br>Any 4/8;13 Guests<br>3:30mins">Teien 4/8</option>
-            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/8</option>
+            <option value="teien_;Teien<br>Any 2/4 (No Inspect);8 Guests<br>2:15mins">Teien 2/4</option>
             <option value="terrace;Terrace<br>Any 3/7;12 Guests<br>3:30mins">Terrace</option>
             <option value="veranda;Veranda<br>Any 5/8;21 Guests<br>4:45mins">Veranda 5/8</option>
             <option value="veranda_;Veranda<br>Any 4/8;19 Guests<br>3:45mins">Veranda 4/8</option>

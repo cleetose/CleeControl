@@ -162,7 +162,7 @@
 
 			if (matchMemLoader != null) {
 				
-				for (i = 0; i < 9; i++) {
+				for (i = 0; i < 10; i++) {
 			matchMemArr[i] = matchMemLoader[i];
 			if (matchMemArr[i] == null) {
 				matchMemArr[i] = [];
@@ -210,7 +210,7 @@
 			}
 
 			if (chkMemLoader != null) {
-				for (i = 0; i < 9; i++) {
+				for (i = 0; i < 10; i++) {
 			checkboxMemArr[i] = chkMemLoader[i];
 			if (checkboxMemArr[i] == null) {
 				checkboxMemArr[i] = [];
@@ -397,19 +397,20 @@
 			$('#venueDecoder').val('');
 			$('#scorePaste').val('');
 			$('#scoreSource').val('');
-			$('#rollPaste').val('');
+			$('#spyPaste').val('');
+			$('#casterNames').val('');
 			$('#gameCounter').val('0');
 			scoreBreakdowner();
 		}
 
 		function aMatchClearer() {
 			cMatchClearer();
-			for (q = 0; q < 9; q++) {
+			for (q = 0; q < 10; q++) {
 				for (i = 0; i < matchDepIdArr.length; i++) {
 					matchMemArr[q][i] = $('#' + matchDepIdArr[i]).val();
 				}
 			}
-			for (q = 0; q < 9; q++) {
+			for (q = 0; q < 10; q++) {
 				for (i = 0; i < checkboxArray.length; i++) {
 					checkboxMemArr[q][i] = $('#' + checkboxArray[i]).prop('checked');
 				}

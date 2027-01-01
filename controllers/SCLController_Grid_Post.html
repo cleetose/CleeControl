@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/SCLController_Grid.css">
+	<link rel="stylesheet" href="../js/jquery-ui-1.12.1.custom/jquery-ui.css">
+	<link rel="stylesheet" href="../js/jquery-ui-1.12.1.custom/jquery-ui.theme.css">
+	<script src="https://code.jquery.com/jquery-3.5.1.js"
+		integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
+	<script src="../js/jquery-ui.js"></script>
+	<script src="../js/hotkeys.js"></script>
+	<script src="../js/csv.js"></script>
+	<script src="../js/jquery.ddslick.min.js"></script>
+	<title>SCL Overlay Controller</title>
+
+</head>
+
+<body>
+
+	<div id="sortable">
+					
+		<!--Big Update Button-->
+		<div class="sectional" id="update">
+			<custom-update-matches></custom-update-matches>
+		</div>
+
+		<!--Players/Countries/Scores/characters-->
+		<div class="sectional" id="players">
+			<players-scores id="playersModule"></players-scores>
+		</div>
+
+		<div class="sectional" id="breakdown">
+			<breakdown-scores id="breakdownModule"></breakdown-scores>
+		</div>
+
+		<!--Players/Countries/Scores/characters-->
+		<div class="sectional" id="playerRolls">
+			<sniper-divs id="divisionsModule"></sniper-divs>
+		</div>
+
+		<!--Custom and Preset Tooltips-->
+		<div class="sectional" id="tooltips">
+			<tool-tips></tool-tips>
+		</div>
+
+		<!--Automation-->
+		<div class="sectional" id="autoDraft">
+			<scl-automation></scl-automation>
+		</div>
+
+		<!--Draft-->
+		<div class="sectional" id="picksBans">
+			<scl-draft></scl-draft>
+		</div>
+
+	</div>
+
+	<script src="Controller Components/scl_names_2026_Post.js"></script>
+	<script src="Controller Components/scl_breakdown_2022.js"></script>
+	<script src="Controller Components/scl_sniper_divisions_2022.js"></script>
+	<script src="Controller Components/custom_tooltips.js"></script>
+	<script src="Controller Components/scl_draft_2022.js"></script>
+	<script src="Controller Components/scl_automation.js"></script>
+	<script src="Controller Components/scl_update_matches.js"></script>
+	
+	<script>
+
+		var venueDecoder;
+		var scorePaste;
+		var scoreSource;
+		var spyPaste;
+		var gameCounter;
+		var matchMatchMatch;
+		var checkerLoader;
+
+		matchMemory;
+		matchMemArr = [];
+		matchMemArr[0] = [];
+		matchMemArr[1] = [];
+		matchMemArr[2] = [];
+		matchMemArr[3] = [];
+		matchMemArr[4] = [];
+		matchMemArr[5] = [];
+		matchMemArr[6] = [];
+		matchMemArr[7] = [];
+		matchMemArr[8] = [];
+		matchMemArr[9] = [];
+		memorySplitter = [];
+
+		matchMatchArr = [];
+
+		indepMemArr = [];
+		venuePoolMemArr = [];
+		memory2Splitter = [];
+
+
+		checkboxMemArr = [];
+		checkboxMemArr[0] = [];
+		checkboxMemArr[1] = [];
+		checkboxMemArr[2] = [];
+		checkboxMemArr[3] = [];
+		checkboxMemArr[4] = [];
+		checkboxMemArr[5] = [];
+		checkboxMemArr[6] = [];
+		checkboxMemArr[7] = [];
+		checkboxMemArr[8] = [];
+		checkboxMemArr[9] = [];
+
+		//Things to do when the page first loads.
+		$(document).ready(function () {
+			if (localStorage.getObj('saveMatchStatesSCL') != null) {
+				$('#matchMemory').val(localStorage.getObj('saveMatchStatesSCL'));
+			}
+			/*Recall array of div ids in previous sorting order
+			then adds # to the front each element so the sortDom function works*/
+			rememberMe = localStorage.getObj("sortOrderCustom");
+			if (rememberMe != null) {
+				for (i = 0; i < rememberMe.length; i++) {
+					rememberMe[i] = "#" + rememberMe[i];
+				}
+				sortDom(rememberMe);
+			}
+
+			/*Recall array which contains ids of every accordion panel 
+			that was open when the overlay was previously loaded.*/
+			var panState = localStorage.getObj("accStateSCL");
+			
+			//Opens every div that was previously open. 	
+			var i;
+			if (panState != null) {
+				for (i = 0; i < panState.length; i++) {
+					if (panState[i] != null) {
+						panel = panState[i];
+						beDone = document.getElementById(panel);
+						beDone.style.maxHeight = beDone.scrollHeight + "px";
+						accClass = document.getElementById('accordion' + panel);
+						$(accClass).html('Collapse');
+						accClass.classList.toggle("active");
+					}
+				}
+			}
+			//Closes divs that were previosly closed.
+            var accordCloseArr = $('.panel').map(function () {
+			return this.id;
+				});
+                    for (let p = 0; p < accordCloseArr.length; p++) {
+                        accTest = 'accordion' + accordCloseArr[p];
+
+                    if ($('#' + accTest).hasClass('active') == false) {
+                        console.log(accordCloseArr[p]);
+                        $('#' + accordCloseArr[p]).parent().parent().css("grid-row","span 1");
+                    };
+                }
+
+
+			matchMemLoader = localStorage.getObj('saveStatesSCL');
+			poolMemLoader = localStorage.getObj('savePoolsSCL');
+			chkMemLoader = localStorage.getObj('saveChkStatesSCL');
+			console.log(matchMemLoader);
+
+			if (matchMemLoader != null) {
+				
+				for (i = 0; i < 10; i++) {
+			matchMemArr[i] = matchMemLoader[i];
+			if (matchMemArr[i] == null) {
+				matchMemArr[i] = [];
+			}
+			console.log(matchMemArr);
+		}
+				
+				if (diffArr.length > 0) {
+					setTimeout(() => {
+						$('#matchMemory').val('1').change();
+					}, 100);
+					setTimeout(() => {
+						$('#matchMemory').val('2').change();
+					}, 300);
+					setTimeout(() => {
+						$('#matchMemory').val('3').change();
+					}, 500);
+					setTimeout(() => {
+						$('#matchMemory').val('4').change();
+					}, 700);
+					setTimeout(() => {
+						$('#matchMemory').val('5').change();
+					}, 900);
+					setTimeout(() => {
+						$('#matchMemory').val('6').change();
+					}, 1100);
+					setTimeout(() => {
+						$('#matchMemory').val('7').change();
+					}, 1300);
+					setTimeout(() => {
+						$('#matchMemory').val('8').change();
+					}, 1500);
+					setTimeout(() => {
+						$('#matchMemory').val('9').change();
+					}, 1700);
+					setTimeout(() => {
+						$('#matchMemory').val('0').change();
+					}, 1900);
+					setTimeout(() => {
+						console.log(matchMemArr);
+					}, 2100);
+				}
+			} else if (matchMemLoader == null) {
+				aMatchClearer();
+			}
+
+			if (chkMemLoader != null) {
+				for (i = 0; i < 10; i++) {
+			checkboxMemArr[i] = chkMemLoader[i];
+			if (checkboxMemArr[i] == null) {
+				checkboxMemArr[i] = [];
+			}
+		}
+			} else if (chkMemLoader == null) {
+				$("#rollSelectorA").prop('checked', true);
+			}
+
+			if (poolMemLoader != null) {
+				poolMemArr = poolMemLoader;
+			}
+
+			updatePools();
+			setTimeout(() => {
+				updateMatch();
+			}, 200);
+			draftType();
+		});
+		
+		//Enables mouse-over tooltips.
+		$(function () {
+			$(document).tooltip({
+				show: {
+					duration: 200,
+					delay: 500
+				}
+			});
+		});
+
+		//Makes sending arrays through localStorage easy. Don't ask me how this works.
+		Storage.prototype.setObj = function (key, obj) {
+			return this.setItem(key, JSON.stringify(obj))
+		}
+		Storage.prototype.getObj = function (key) {
+			return JSON.parse(this.getItem(key))
+		}
+
+		//Changes order of Sortable Divs based on array order.
+		function sortDom(selectorArray) {
+			while (selectorArray.length) {
+				let $el = $(selectorArray.pop());
+				$el.parent().prepend($el);
+			}
+		}
+
+		//Sets sortable divisions and saves to localStorage
+		$(function () {
+			$("#sortable").sortable({
+				handle: ".titleBox",
+				update: function () {
+					var order = $("#sortable").sortable('toArray');
+					localStorage.setObj("sortOrderCustom", order);
+
+				}
+			});
+			$("#sortable").disableSelection();
+		});
+
+		//Sets accordion divisions and saves to localStorage
+		var acc = document.getElementsByClassName("accordion");
+
+		if (localStorage.getObj('accStateSCL') != null) {
+			panOpen = localStorage.getObj('accStateSCL');
+		} else {
+			panOpen = [];
+		}
+
+		/*Open and close accordion divs and
+		adds div ids to array whenever open and
+		removes div ids from array whenever closed*/
+		for (i = 0; i < acc.length; i++) {
+			acc[i].addEventListener("click", function () {
+
+				this.classList.toggle("active");
+				$(this).html('Expand');
+				var panel = this.nextElementSibling;
+				if (panel.style.maxHeight) {
+					panel.style.maxHeight = panel.scrollHeight + "px";
+   
+					setTimeout(() => {
+
+						setTimeout(() => {
+                        $(this).parent().parent().css("grid-row","span 1");
+					
+					}, 200);
+						panel.style.maxHeight = null;						
+					}, 200);
+				} else {
+					panel.style.maxHeight = panel.scrollHeight + "px";
+					$(this).html('Collapse');
+                    $(this).parent().parent().css("grid-row","");
+					setTimeout(() => {
+                        
+						panel.style.maxHeight = 10000 + "px";
+
+					}, 200);
+				}
+				var accordArr = [];
+				var accordOpenArr = $('.active').map(function () {
+			return this.id;
+				});
+
+				for (q=0;q<accordOpenArr.length;q++) {
+						accordArr[q] = accordOpenArr[q].replace('accordion', '');
+					}
+
+				setTimeout(() => {
+					localStorage.setObj("accStateSCL", accordArr);
+				}, 350);
+			});
+		}
+
+
+
+
+
+		/*Creates an array for all inputs with the storable class.
+		Used for inputs that change as the match memory drop-down is changed.*/
+
+		var matchDepIdArr = $('.storable').map(function () {
+			return this.id;
+		});
+
+		/*Creates an array for all inputs with the storable class.
+		Used for inputs that stay the same as the match memory drop-down is changed.*/
+
+		var matchIndepIddArr = $('.storable2').map(function () {
+			return this.id;
+		});
+
+		/*Creates an array for checkbox and radio buttons with the storable-ckbx class.
+		Used for inputs that change as the match memory drop-down is changed.*/
+
+		var checkboxArray = $('.storable-ckbx').map(function () {
+			return this.id;
+		});
+
+
+
+
+		compareArr = localStorage.getObj('oldStates');
+
+		var convArray = jQuery.makeArray(matchDepIdArr);
+
+		localStorage.setObj('oldStates', convArray);
+
+
+		Array.prototype.diff = function (arr2) {
+			var ret = [];
+			this.sort();
+			arr2.sort();
+			for (var i = 0; i < this.length; i += 1) {
+				if (arr2.indexOf(this[i]) == -1) {
+					ret.push(this[i]);
+				}
+			}
+			return ret;
+		};
+
+		try {
+			diffArr = compareArr.diff(convArray);
+		}
+		catch {
+			$('#matchMemory').val('1').change();
+					setTimeout(() => {
+						$('#matchMemory').val('2').change();
+					}, 500);
+					setTimeout(() => {
+						$('#matchMemory').val('0').change();
+					}, 600);
+		}
+
+
+		//Clear buttons for Current and all match memory.
+		document.getElementById("cMatchSave").addEventListener("click", cMatchClearer);
+		document.getElementById("aMatchSave").addEventListener("click", aMatchClearer);
+
+		function cMatchClearer() {
+			namesClear(); //names_scores
+			$('.venueSelect').val('');
+			rollClear(); //sniper_divisions
+			tooltipsClear(); //tooltips
+			$('#venueDecoder').val('');
+			$('#scorePaste').val('');
+			$('#scoreSource').val('');
+			$('#spyPaste').val('');
+			$('#casterNames').val('');
+			$('#gameCounter').val('0');
+			scoreBreakdowner();
+		}
+
+		function aMatchClearer() {
+			cMatchClearer();
+			for (q = 0; q < 10; q++) {
+				for (i = 0; i < matchDepIdArr.length; i++) {
+					matchMemArr[q][i] = $('#' + matchDepIdArr[i]).val();
+				}
+			}
+			for (q = 0; q < 10; q++) {
+				for (i = 0; i < checkboxArray.length; i++) {
+					checkboxMemArr[q][i] = $('#' + checkboxArray[i]).prop('checked');
+				}
+			}
+					setTimeout(() => {
+						$('#matchMemory').val('1').change();
+					}, 100);
+					setTimeout(() => {
+						$('#matchMemory').val('2').change();
+					}, 300);
+					setTimeout(() => {
+						$('#matchMemory').val('3').change();
+					}, 500);
+					setTimeout(() => {
+						$('#matchMemory').val('4').change();
+					}, 700);
+					setTimeout(() => {
+						$('#matchMemory').val('5').change();
+					}, 900);
+					setTimeout(() => {
+						$('#matchMemory').val('6').change();
+					}, 1100);
+					setTimeout(() => {
+						$('#matchMemory').val('7').change();
+					}, 1300);
+					setTimeout(() => {
+						$('#matchMemory').val('8').change();
+					}, 1500);
+					setTimeout(() => {
+						$('#matchMemory').val('9').change();
+					}, 1700);
+					setTimeout(() => {
+						$('#matchMemory').val('0').change();
+					}, 1900);
+					setTimeout(() => {
+						console.log(matchMemArr);
+					}, 2100);
+					
+		}
+
+		//Updates match memory for currently selected match slot and recalls memory when a match slot is selected.
+
+		$('#matchMemory').change(updateMatch);
+
+		function updateMatch() {
+			matchMemory = parseInt($('#matchMemory').val());
+
+			for (i = 0; i < matchMemArr[0].length; i++) {
+				try {
+					memorySplitter = matchMemArr[matchMemory][i].split(';;');
+					$('#' + memorySplitter[0]).val(memorySplitter[1]);
+				}
+				catch {
+					console.log(memorySplitter[0]);
+				}
+			}
+
+			for (q = 0; q < checkboxArray.length; q++) {
+				$('#' + checkboxArray[q]).prop('checked', checkboxMemArr[matchMemory][q]);
+			}
+		};
+
+		function updatePools() {
+			for (i = 0; i < matchIndepIddArr.length; i++) {
+				try {
+					memory2Splitter = poolMemArr[i].split(';;');
+					$('#' + memory2Splitter[0]).val(memory2Splitter[1]);
+				}
+				catch {
+					console.log(memory2Splitter[0]);
+				}
+			}
+		};
+		
+
+		function matchSaver() {
+			if (matchMemArr[matchMemory].length > matchDepIdArr.length) {
+				matchMemArr[matchMemory] = [];
+			}
+			if (indepMemArr.length > matchIndepIddArr.length) {
+				indepMemArr = [];
+			}
+			if (venuePoolMemArr.length > matchIndepIddArr.length) {
+				venuePoolMemArr = [];
+			}
+
+			matchMatchMatch = $("#matchMemory").val();
+			matchMemory = parseInt($('#matchMemory').val());
+			for (i = 0; i < matchDepIdArr.length; i++) {
+				matchMemArr[matchMemory][i] = (matchDepIdArr[i] + ';;' + $('#' + matchDepIdArr[i]).val());
+			}
+
+			for (i = 0; i < matchIndepIddArr.length; i++) {
+				indepMemArr[i] = (matchIndepIddArr[i] + ';;' + $('#' + matchIndepIddArr[i]).val());
+			}
+
+			for (q = 0; q < checkboxArray.length; q++) {
+				checkboxMemArr[matchMemory][q] = $('#' + checkboxArray[q]).prop('checked');
+			}
+
+			localStorage.setObj('saveMatchStatesSCL', matchMatchMatch);
+			localStorage.setObj('saveStatesSCL', matchMemArr);
+			localStorage.setObj('savePoolsSCL', indepMemArr);
+			localStorage.setObj('saveChkStatesSCL', checkboxMemArr);
+		
+		}
+
+
+
+		//Hotkeys
+
+		var pScore1UpOld = pScore1Up;
+		var pScore2UpOld = pScore2Up;
+		var gamesPlayedUpOld = gamesPlayedUp;
+		var clearPlayersOld = clearPlayers;
+		var clearDraftOld = clearDraft;
+		var clearCharacterOld = clearCharacter;
+		var clearTooltipsOld = clearTooltips;
+		var clearDraftPasteOld = clearDraftPaste;
+		var clearScorePasteOld = clearScorePaste;
+		var clearSpyPasteOld = clearSpyPaste;
+		var match1Old = match1;
+		var match2Old = match2;
+		var match3Old = match3;
+		var bigUpdateOld = bigUpdate;
+
+		//Format data from hotkeys.js
+		function updateHotkeys() {
+			src = '../js/hotkeys.js';
+			$('script[src="' + src + '"]').remove();
+			var head = document.getElementsByTagName('head')[0];
+			var script = document.createElement('script');
+			script.src = src;
+			head.appendChild(script);
+		}
+		//Set hotkey functions
+		function checkHotkeys() {
+			if (pScore1Up != pScore1UpOld) {
+				let scoreUpper = document.getElementById('pScore1');
+				scoreUpper.stepUp();
+				scoreBreakdowner();
+				pScore1UpOld = pScore1Up;
+			}
+			if (pScore2Up != pScore2UpOld) {
+				let score2Upper = document.getElementById('pScore2');
+				score2Upper.stepUp();
+				scoreBreakdowner();
+				pScore2UpOld = pScore2Up;
+			}
+			if (gamesPlayedUp != gamesPlayedUpOld) {
+				let gPlayed = document.getElementById('gameCounter');
+				gPlayed.stepUp();
+				gamesPlayedUpOld = gamesPlayedUp;
+			}
+			if (clearPlayers != clearPlayersOld) {
+				$('#pName1').val('');
+				$('#pCountry1').val('');
+				$('#pScore1').val(0);
+				$('#pName2').val('');
+				$('#pCountry2').val('');
+				$('#pScore2').val(0);
+				clearPlayersOld = clearPlayers;
+			}
+			if (clearDraft != clearDraftOld) {
+				$('.venueSelect').val('');
+				clearDraftOld = clearDraft;
+			}
+			if (clearCharacter != clearCharacterOld) {
+				$('#Rolla').val('');
+				clearCharacterOld = clearCharacter;
+			}
+			if (clearTooltips != clearTooltipsOld) {
+				$('#cTipName').val('');
+				$('#cTipDesc').val('');
+				$('#tText').val('');
+				clearTooltipsOld = clearTooltips;
+			}
+			if (clearDraftPaste != clearDraftPasteOld) {
+				$('#venueDecoder').val('');
+				clearDraftPasteOld = clearDraftPaste;
+			}
+			if (clearScorePaste != clearScorePasteOld) {
+				$('#scoreSource').val('');
+				$('#scorePaste').val('');
+				$('#gameCounter').val('0');
+				clearScorePasteOld = clearScorePaste;
+			}
+			if (clearSpyPaste != clearSpyPasteOld) {
+				$('#rollPaste').val('');
+				clearSpyPasteOld = clearSpyPaste;
+			}
+			if (match1Old != match1) {
+				$('#matchMemory').val('0').change();
+				match1Old = match1;
+			}
+			if (match2Old != match2) {
+				$('#matchMemory').val('1').change();
+				match2Old = match2;
+			}
+			if (match3Old != match3) {
+				$('#matchMemory').val('2').change();
+				match3Old = match3;
+			}
+			if (bigUpdate != bigUpdateOld) {
+				pleaseWork();
+				bigUpdateOld = bigUpdate;
+			}
+		}
+
+		//Check hotkey variable states and Match type dropdown every 200ms
+		function checkUpdates() {
+			checkHotkeys();
+			updateHotkeys();
+		}
+		setInterval(() => (draftType(), checkNames(), checkUpdates()), 200);
+		setTimeout(() => {
+			setInterval(() => (matchSaver()), 200);
+		}, 400);
+
+	</script>
+</body>
+
+</html>

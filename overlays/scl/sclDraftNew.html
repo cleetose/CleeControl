@@ -109,7 +109,7 @@
                         $('#venue26').css('display','none');
                         $('.venueTextLarge').css('font-size','24pt');
                         anime({
-                                targets: "#weeklyVenueHolder",
+                                targets: "#weeklyVenue",
                         opacity: {value: 1, duration: 1500, delay: 50, easing: "easeOutQuad"},
                         top: {value: 1370, duration: 400, delay: 0, easing: "easeOutQuad"},
                                    
@@ -125,7 +125,7 @@
                         $('#venue25').css('display','none');
                         $('.venueTextLarge').css('font-size','24pt');
                         anime({
-                                targets: "#weeklyVenueHolder",
+                                targets: "#weeklyVenue",
                         opacity: {value: 1, duration: 1500, delay: 50, easing: "easeOutQuad"},
                         top: {value: 870, duration: 400, delay: 0, easing: "easeOutQuad"},
                                    
@@ -143,7 +143,7 @@
                         $('.venueTextLarge').css('font-size','22pt');
 
                         anime({
-                                targets: "#weeklyVenueHolder",
+                                targets: "#weeklyVenue",
                         opacity: {value: 1, duration: 1500, delay: 50, easing: "easeOutQuad"},
                         top: {value: 1370, duration: 400, delay: 0, easing: "easeOutQuad"},
                                    
@@ -396,7 +396,15 @@
                            
                             venueSplitter = venueNumber.split('venue1');
                             console.log(venueSplitter.length);
-                            if (venueSplitter.length == 1) {
+                            if (venueNumber == "venueWeekly") {
+                                anime({
+                                targets: "#"+venueNumber,
+                        opacity: {value: 1, duration: 1500, delay: 50, easing: "easeOutQuad"},
+                        translateY: [{value: 0, duration: 50, delay: 0, easing: "easeOutQuad"},
+                                    {value: 0, duration: 500, delay: 60, easing: "easeOutQuad"}]
+                            });
+                            }
+                            else if (venueSplitter.length == 1) {
                                 anime({
                                 targets: "#"+venueNumber,
                         opacity: {value: 1, duration: 500, delay: 50, easing: "easeOutQuad"},
@@ -507,7 +515,7 @@
                 if(loadIn == "done") {
                 
                     if (venueWeeklyName != venueWeeklyNameOld && venueWeeklyName != "") {
-                    smallVenueChange('venueWeekly');
+                    bigVenueChange('venueWeekly');
                     venueWeeklyNameOld = venueWeeklyName;
                     }
 
@@ -619,7 +627,7 @@
                     }
                 
                     if (venueWeeklyName != venueWeeklyNameOld && venueWeeklyName != "") {
-                    smallVenueChange('venueWeekly');
+                    bigVenueChange('venueWeekly');
                     venueWeeklyNameOld = venueWeeklyName;
                     }
 
@@ -733,10 +741,14 @@
             <img src="./images_draft/sclLogo.png">
         </div>
 
-            <div id="weeklyVenueHolder">
+            <div id="weeklyVenue">
                 <div class="topImage smallImage venueImage" id="venueWeekly">
                     <div class="double" id="weeklyBannerBox">
                         <p class="doubleText" id="weeklyBanner">Weekly Venue</p>
+                    </div>
+                    <div class="videoHolder" id="venueWeeklyHolder">
+                        <video class="video" id="venueWeeklyVideo" src="./videos/balcony.mp4" width="100%" autoplay muted>
+                        </video>
                     </div>
                     <p class="venueName venueTextLarge" id="venueWeeklyTextLeft">Courtyard<br>Any
                         4/8</p>

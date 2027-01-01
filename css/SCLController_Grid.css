@@ -120,7 +120,7 @@ select:focus {outline:none !important}
 }
 
 #players {
-    grid-row: span 3;
+    grid-row: span 4;
     
 }
 
